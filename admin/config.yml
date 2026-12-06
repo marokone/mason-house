@@ -9,7 +9,7 @@
 # is reachable at /admin/ and shows the planned shape of the data.
 
 backend:
-  name: github-gateway
+  name: github
   repo: marokone/mason-house        # owner/repo of this site
   branch: main                       # branch to commit edits to
   auth_type: pkce                    # modern GitHub OAuth, no client secret needed (works for public repos)

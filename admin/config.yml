@@ -1,0 +1,195 @@
+# Decap CMS configuration for MASON HOUSE
+# Docs: https://decapcms.org/docs/configuration-options/
+#
+# This config describes the FUTURE editable collections.
+# Each collection maps to a folder of Markdown/YAML files in /content/.
+# Once content is migrated out of index.html into those files,
+# the front-end will fetch() them and render dynamically.
+# Until then, this config is a structural placeholder so the admin UI
+# is reachable at /admin/ and shows the planned shape of the data.
+
+backend:
+  name: github-gateway
+  repo: marokone/mason-house        # owner/repo of this site
+  branch: main                       # branch to commit edits to
+  auth_type: pkce                    # modern GitHub OAuth, no client secret needed (works for public repos)
+  app_id: ""                         # ← PUT your GitHub OAuth App client_id here when enabling edits
+
+site_url: https://marokone.github.io/mason-house/   # update when custom domain is wired
+display_url: https://marokone.github.io/mason-house/
+logo_url: /assets/admin-logo.svg
+
+media_folder: /assets/uploads        # uploaded files land here
+public_folder: /assets/uploads
+
+locale: ru
+
+collections:
+
+  # ─────────────────────────────────────────────────────────
+  # Site-wide settings (single-file collection)
+  # ─────────────────────────────────────────────────────────
+  - name: "settings"
+    label: "Настройки сайта"
+    label_singular: "Настройки"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - file: "content/settings.md"
+        name: "site"
+        label: "Главные настройки"
+        fields:
+          - {label: "Название дома", name: "brand_name", widget: "string", default: "MASON HOUSE"}
+          - {label: "Est. год", name: "est_year", widget: "string", default: "MMXXVI"}
+          - {label: "Города (через ·)", name: "cities", widget: "string", default: "Moscow · Dubai · Lisbon"}
+          - {label: "Email", name: "email", widget: "string", default: "office@mason-house.com"}
+          - {label: "Телефон", name: "phone", widget: "string", default: "+7 (000) 000-00-00"}
+          - {label: "Адрес (RU)", name: "address_ru", widget: "string", default: "Москва, ул. Большая Никитская, 12"}
+          - {label: "Адрес (EN)", name: "address_en", widget: "string", default: "Moscow, Bolshaya Nikitskaya 12"}
+          - {label: "Часы (RU)", name: "hours_ru", widget: "string", default: "Пн–Пт · 10:00–19:00"}
+          - {label: "Часы (EN)", name: "hours_en", widget: "string", default: "Mon–Fri · 10:00–19:00"}
+
+  # ─────────────────────────────────────────────────────────
+  # Hero block (single-file)
+  # ─────────────────────────────────────────────────────────
+  - name: "hero"
+    label: "Hero (главный экран)"
+    delete: false
+    editor: {preview: false}
+    files:
+      - file: "content/hero.md"
+        name: "hero"
+        label: "Hero"
+        fields:
+          - {label: "Кикер (RU)", name: "kicker_ru", widget: "string"}
+          - {label: "Кикер (EN)", name: "kicker_en", widget: "string"}
+          - {label: "Лид (RU)", name: "lead_ru", widget: "text"}
+          - {label: "Лид (EN)", name: "lead_en", widget: "text"}
+          - {label: "Опыт (лет)", name: "experience", widget: "string", default: "15+"}
+          - {label: "Сделок", name: "deals", widget: "string", default: "240+"}
+          - {label: "Объём ($)", name: "volume", widget: "string", default: "$1.8B"}
+
+  # ─────────────────────────────────────────────────────────
+  # Statement (изумрудная цитата)
+  # ─────────────────────────────────────────────────────────
+  - name: "statement"
+    label: "Statement (цитата)"
+    delete: false
+    editor: {preview: false}
+    files:
+      - file: "content/statement.md"
+        name: "statement"
+        label: "Statement"
+        fields:
+          - {label: "Цитата (RU)", name: "quote_ru", widget: "text"}
+          - {label: "Цитата (EN)", name: "quote_en", widget: "text"}
+          - {label: "Подпись (RU)", name: "cite_ru", widget: "string"}
+          - {label: "Подпись (EN)", name: "cite_en", widget: "string"}
+
+  # ─────────────────────────────────────────────────────────
+  # Portfolio items (folder collection — multiple entries)
+  # ─────────────────────────────────────────────────────────
+  - name: "portfolio"
+    label: "Портфель (объекты)"
+    label_singular: "Объект"
+    folder: "content/portfolio"
+    create: true
+    delete: true
+    slug: "{{slug}}-{{year}}"
+    summary: "{{title_ru}} · {{year}}"
+    fields:
+          - {label: "Заголовок (RU)", name: "title_ru", widget: "string"}
+          - {label: "Заголовок (EN)", name: "title_en", widget: "string"}
+          - {label: "Год", name: "year", widget: "string"}
+          - {label: "Город", name: "city", widget: "string"}
+          - {label: "Тип актива", name: "type", widget: "select", options: ["street-retail","income-house","hospitality","residence","penthouse","villa","other"]}
+          - {label: "Изображение", name: "image", widget: "image"}
+          - {label: "Aspect ratio", name: "aspect", widget: "select", options: ["4/3","3/4","1/1","16/9","4/5"], default: "4/3"}
+          - {label: "Порядок (grid column)", name: "grid_class", widget: "select", options: ["p1","p2","p3","p4","p5","p6","p7"], default: "p1"}
+          - {label: "Описание (RU)", name: "desc_ru", widget: "text", required: false}
+          - {label: "Описание (EN)", name: "desc_en", widget: "text", required: false}
+          - {label: "Под NDA", name: "nda", widget: "boolean", default: true}
+          - {label: "Опубликовано", name: "published", widget: "boolean", default: true}
+
+  # ─────────────────────────────────────────────────────────
+  # Gallery items (folder collection)
+  # ─────────────────────────────────────────────────────────
+  - name: "gallery"
+    label: "Галерея «Пространства»"
+    label_singular: "Фото"
+    folder: "content/gallery"
+    create: true
+    delete: true
+    slug: "{{order}}-{{slug}}"
+    summary: "{{order}} · {{caption_ru}}"
+    fields:
+          - {label: "Порядок (01-09)", name: "order", widget: "number", default: 1, min: 1, max: 99}
+          - {label: "Подпись (RU)", name: "caption_ru", widget: "string"}
+          - {label: "Подпись (EN)", name: "caption_en", widget: "string"}
+          - {label: "Изображение", name: "image", widget: "image"}
+          - {label: "Aspect ratio", name: "aspect", widget: "select", options: ["4/5","16/10","1/1","3/4","4/3","16/9"], default: "4/5"}
+          - {label: "Grid класс", name: "grid_class", widget: "select", options: ["g1","g2","g3","g4","g5","g6","g7","g8","g9"], default: "g1"}
+          - {label: "Опубликовано", name: "published", widget: "boolean", default: true}
+
+  # ─────────────────────────────────────────────────────────
+  # About / The House
+  # ─────────────────────────────────────────────────────────
+  - name: "about"
+    label: "Дом (About)"
+    delete: false
+    editor: {preview: false}
+    files:
+      - file: "content/about.md"
+        name: "about"
+        label: "About"
+        fields:
+          - {label: "Заголовок (RU)", name: "title_ru", widget: "string"}
+          - {label: "Заголовок (EN)", name: "title_en", widget: "string"}
+          - {label: "Лид (RU)", name: "lead_ru", widget: "text"}
+          - {label: "Лид (EN)", name: "lead_en", widget: "text"}
+          - {label: "Текст 1 (RU)", name: "body1_ru", widget: "text"}
+          - {label: "Текст 1 (EN)", name: "body1_en", widget: "text"}
+          - {label: "Текст 2 (RU)", name: "body2_ru", widget: "text"}
+          - {label: "Текст 2 (EN)", name: "body2_en", widget: "text"}
+          - {label: "Текст 3 (RU)", name: "body3_ru", widget: "text"}
+          - {label: "Текст 3 (EN)", name: "body3_en", widget: "text"}
+          - {label: "Подпись (RU)", name: "sign_ru", widget: "string"}
+          - {label: "Подпись (EN)", name: "sign_en", widget: "string"}
+          - {label: "Портрет", name: "portrait", widget: "image"}
+          - label: "Статистика"
+            name: "stats"
+            widget: "list"
+            fields:
+              - {label: "Значение", name: "value", widget: "string"}
+              - {label: "Лейбл (RU)", name: "label_ru", widget: "string"}
+              - {label: "Лейбл (EN)", name: "label_en", widget: "string"}
+              - {label: "Подпись (RU)", name: "sub_ru", widget: "string"}
+              - {label: "Подпись (EN)", name: "sub_en", widget: "string"}
+          - label: "Экспертиза"
+            name: "expertise"
+            widget: "list"
+            fields:
+              - {label: "№", name: "num", widget: "string"}
+              - {label: "Текст (RU)", name: "text_ru", widget: "string"}
+              - {label: "Текст (EN)", name: "text_en", widget: "string"}
+
+  # ─────────────────────────────────────────────────────────
+  # Approach trio (3 колонки на главной)
+  # ─────────────────────────────────────────────────────────
+  - name: "approach"
+    label: "Подход (3 пункта)"
+    label_singular: "Пункт"
+    folder: "content/approach"
+    create: true
+    delete: true
+    slug: "{{order}}-{{slug}}"
+    summary: "{{order}} · {{title_ru}}"
+    fields:
+          - {label: "Порядок (01-03)", name: "order", widget: "number", min: 1, max: 3, default: 1}
+          - {label: "Заголовок (RU)", name: "title_ru", widget: "string"}
+          - {label: "Заголовок (EN)", name: "title_en", widget: "string"}
+          - {label: "Текст (RU)", name: "text_ru", widget: "text"}
+          - {label: "Текст (EN)", name: "text_en", widget: "text"}
+          - {label: "Изображение", name: "image", widget: "image"}
+          - {label: "Опубликовано", name: "published", widget: "boolean", default: true}

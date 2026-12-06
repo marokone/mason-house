@@ -1,0 +1,31 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (if a build step ever gets added)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Decap CMS local backend (development overrides)
+admin/.netlify/
+
+# Build output (if ever added)
+dist/
+build/
+.cache/
+
+# Local env
+.env
+.env.local
+.env.*.local

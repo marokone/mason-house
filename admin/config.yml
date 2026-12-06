@@ -13,7 +13,7 @@ backend:
   repo: marokone/mason-house        # owner/repo of this site
   branch: main                       # branch to commit edits to
   auth_type: pkce                    # modern GitHub OAuth, no client secret needed (works for public repos)
-  app_id: ""                         # ← PUT your GitHub OAuth App client_id here when enabling edits
+  app_id: Ov23li7QaCmclAgJfebi                         # ← PUT your GitHub OAuth App client_id here when enabling edits
 
 site_url: https://marokone.github.io/mason-house/   # update when custom domain is wired
 display_url: https://marokone.github.io/mason-house/
